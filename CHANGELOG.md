@@ -2,6 +2,22 @@
 
 All notable changes to **CardputerZero 106 Zero** are documented in this file.
 
+## [1.0.1] — 2026-12-01
+
+### Fixed
+- **Zero Dropped `Note-Off` Under Heavy Knob + Chord Bursts**:
+  - Decoupled the ALSA MIDI input thread from `dsp_mtx_` using a non-blocking MIDI → Audio DSP command queue drained at the start of every audio block.
+  - Increased the ALSA sequencer kernel input FIFO to **2048 events** (`snd_seq_set_client_pool_input`) and switched from 2 ms polling to instant `poll()` wakeup with `-ENOSPC` recovery and idle-only hot-plug rescanning.
+  - Hardened `juno_dsp_key_off()` to guarantee every voice matching a released MIDI note transitions cleanly into `FM106_ENV_RELEASE`.
+- **1:1 DAW Zero Hosted MIDI Parity & Live UI Sync**:
+  - When running in `--headless` (`DAWZERO_HOSTED=1`) mode, incoming MIDI `CC 20–23` (`VCF Cutoff`, `VCF Reso`, `VCF Env Mod`, `Env Release`) apply exact absolute `0..127` values matching DAW Zero's `MID → M1/M2` subtab (and deterministic MIDI CC automation), and `CC 48` no longer hijacks `106Zero` while navigating DAW Zero.
+  - Added immediate `VAL|...` push over `DAWZERO_CTRL_SOCK` on every MIDI-driven change (knobs, buttons, pads, standard CCs `71/72/73/74/91/93`, and Program Change) so DAW Zero's instrument subtab updates in real time.
+
+### Added
+- **Offscreen LVGL Screenshot Mode (`--screenshots <dir>`)**: Generates pixel-exact 320×170 screenshots of all tabs and key subtabs for documentation.
+
+---
+
 ## [1.0.0] — 2026-12-01
 
 ### Added

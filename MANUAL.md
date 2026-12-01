@@ -7,9 +7,9 @@
 ## 1. Installation
 
 ### Installing from `.deb` (Recommended)
-Copy `106-zero_1.0.0-m5stack1_arm64.deb` to your CardputerZero and run:
+Copy `106-zero_1.0.1-m5stack1_arm64.deb` to your CardputerZero and run:
 ```bash
-sudo apt install ./106-zero_1.0.0-m5stack1_arm64.deb
+sudo apt install ./106-zero_1.0.1-m5stack1_arm64.deb
 ```
 `APPLaunch.service` restarts automatically and **106 Zero** appears in the CardputerZero launcher.
 
@@ -80,7 +80,7 @@ When **Button 1 is OFF**, `K1–K4` control the 4 primary Juno-106 performance p
 - **Mod Wheel (`CC 1`)**: Adds DCO LFO vibrato.
 - **Sustain Pedal (`CC 64`)**: Hold / damper sustain.
 - **Program Change (`0–127`)**: Instantly recalls factory patches `A11`–`B88`.
-- **Standard CCs**: `CC 7` (Master Gain), `CC 74` (Cutoff), `CC 71` (Resonance), `CC 73` (Attack), `CC 72` (Release), `CC 120`/`123` (All Notes Off).
+- **Standard CCs**: `CC 7` (Master Gain), `CC 74` (Cutoff), `CC 71` (Resonance), `CC 73` (Attack), `CC 72` (Release), `CC 91` (Shimmer Reverb Mix), `CC 93` (BBD Chorus Mode), `CC 120`/`123` (All Notes Off).
 
 ---
 
@@ -109,4 +109,4 @@ When **Button 1 is OFF**, `K1–K4` control the 4 primary Juno-106 performance p
 2. Select subtab **`M1`** or **`M2`**.
 3. On Row 0 (**Hosted Inst**), pick **`106Zero`** (`106`) and press **`ENTER`** to launch it in `--headless` mode.
 4. DAW Zero automatically binds MIDI to `106Zero` and routes its stereo output into the PipeWire **`INST BUS`**.
-5. Adjust **`Bank`**, **`Patch`**, **`VCF Cutoff`**, **`VCF Reso`**, **`VCF Env Mod`**, **`Env Release`**, **`BBD Chorus`**, **`Shimmer Rev`**, and **`Arpeggiator`** right from DAW Zero's instrument panel, and bounce tracks cleanly to audio!
+5. Adjust **`Bank`**, **`Patch`**, **`VCF Cutoff`**, **`VCF Reso`**, **`VCF Env Mod`**, **`Env Release`**, **`BBD Chorus`**, **`Shimmer Rev`**, and **`Arpeggiator`** right from DAW Zero's instrument panel — or turn your Alesis V61 knobs (`CC 20–23`), buttons, or standard CCs on the highlighted MIDI channel and watch DAW Zero's instrument subtab stay synced in real time!
